@@ -1,0 +1,652 @@
+[
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nint a = 10\nprintf(\"%d\\n\", a);\n```\n\n【报错/现象】\nerror: expected ',' or ';' before 'printf'",
+    "output": "【报错原因】\n第 1 行语句末尾缺少英文分号 `;`，C 语言每条语句必须以分号结束。\n\n【定位提示】\n编译器报错提到的 `printf` 之前那一行（`int a = 10`）就是漏分号的位置。\n\n【最小修改示例】\n```c\nint a = 10;\nprintf(\"%d\\n\", a);\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nint x;\nscanf(\"%d\", x);\n```\n\n【报错/现象】\nSegmentation fault (core dumped) / warning: format '%d' expects argument of type 'int *', but argument 2 has type 'int'",
+    "output": "【报错原因】\n`scanf` 需要变量的地址才能把输入写入内存，这里直接传了 `x` 的值而不是地址 `&x`。\n\n【定位提示】\n检查 `scanf` 中每个非数组/非指针变量前是否加上了取地址符 `&`。\n\n【最小修改示例】\n```c\nint x;\nscanf(\"%d\", &x);\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nint arr[5] = {1, 2, 3, 4, 5};\nprintf(\"%d\\n\", arr[5]);\n```\n\n【报错/现象】\n运行结果输出随机垃圾值（数组越界未定义行为）",
+    "output": "【报错原因】\n长度为 5 的数组合法下标范围是 `0` 到 `4`，访问 `arr[5]` 属于数组越界。\n\n【定位提示】\n核对数组声明长度 `5` 与访问下标 `5`，最后一个元素应使用 `arr[4]`。\n\n【最小修改示例】\n```c\nint arr[5] = {1, 2, 3, 4, 5};\nprintf(\"%d\\n\", arr[4]);\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nint a = 5;\nif (a = 3) {\n    printf(\"equal\\n\");\n}\n```\n\n【报错/现象】\n逻辑错误：无论 a 原值是多少都会打印 equal",
+    "output": "【报错原因】\n把比较运算符 `==` 误写成了赋值运算符 `=`，`a = 3` 的结果是 3（非零为真）。\n\n【定位提示】\n检查 `if` 圆括号里的条件表达式，判断相等应使用双等号 `==`。\n\n【最小修改示例】\n```c\nint a = 5;\nif (a == 3) {\n    printf(\"equal\\n\");\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nint sum;\nfor (int i = 1; i <= 10; i++) {\n    sum += i;\n}\nprintf(\"%d\\n\", sum);\n```\n\n【报错/现象】\nwarning: 'sum' is used uninitialized / 输出结果不稳定且错误",
+    "output": "【报错原因】\n局部变量 `sum` 未初始化，初值是内存中的随机垃圾值，直接累加会导致结果错误。\n\n【定位提示】\n找到 `sum += i;` 之前声明 `int sum;` 的那一行，补上初始值 `= 0`。\n\n【最小修改示例】\n```c\nint sum = 0;\nfor (int i = 1; i <= 10; i++) {\n    sum += i;\n}\nprintf(\"%d\\n\", sum);\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\ndouble avg = 5 / 2;\nprintf(\"%.1f\\n\", avg);\n```\n\n【报错/现象】\n输出结果是 2.0 而不是预期的 2.5",
+    "output": "【报错原因】\n`5` 和 `2` 都是整型字面量，`5 / 2` 会先做整数除法得到 `2`，再赋值给 `double`。\n\n【定位提示】\n定位除法表达式 `5 / 2`，将至少一个操作数改为浮点数即可触发浮点除法。\n\n【最小修改示例】\n```c\ndouble avg = 5.0 / 2;\nprintf(\"%.1f\\n\", avg);\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nchar s[5] = \"hello\";\nprintf(\"%s\\n\", s);\n```\n\n【报错/现象】\n输出后面跟着乱码或触发栈越界",
+    "output": "【报错原因】\nC 语言字符串末尾需要隐式存放结束符 `'\\0'`，`\"hello\"` 实际需要 6 个字节，长度 5 放不下。\n\n【定位提示】\n数一下字符串字符数（5 个）并加 1 给 `'\\0'`，或让编译器自动推导数组长度。\n\n【最小修改示例】\n```c\nchar s[] = \"hello\";\nprintf(\"%s\\n\", s);\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nint a = 1, b = 2;\nprintf(\"%d %d\\n\", a);\n```\n\n【报错/现象】\nwarning: format '%d' expects a matching 'int' argument / 输出第二个值为随机值",
+    "output": "【报错原因】\n格式字符串里有两个 `%d` 占位符，但后面只传入了一个变量 `a`。\n\n【定位提示】\n逐个数清 `printf` 引号里的格式符个数，并和逗号后面的实参个数一一对应。\n\n【最小修改示例】\n```c\nint a = 1, b = 2;\nprintf(\"%d %d\\n\", a, b);\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nint main() {\n    printf(\"hi\\n\")\n    return 0;\n}\n```\n\n【报错/现象】\nerror: expected ';' before 'return'",
+    "output": "【报错原因】\n`printf(\"hi\\n\")` 末尾缺少英文分号 `;`，编译器读到 `return` 才发现语法中断。\n\n【定位提示】\n看报错关键词 `before 'return'`，往上找上一条语句末尾。\n\n【最小修改示例】\n```c\nint main() {\n    printf(\"hi\\n\");\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nint n = 10;\nfor (int i = 0; i < n; i++);\n{\n    printf(\"%d \", i);\n}\n```\n\n【报错/现象】\nerror: 'i' undeclared / 循环体只执行一次或报错",
+    "output": "【报错原因】\n`for` 括号后面多写了一个分号 `;`，导致循环体变成了空语句，下面的 `{}` 成了普通代码块。\n\n【定位提示】\n检查 `for (...)` 末尾是否紧跟着多余的 `;`。\n\n【最小修改示例】\n```c\nint n = 10;\nfor (int i = 0; i < n; i++) {\n    printf(\"%d \", i);\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nint *p;\n*p = 42;\nprintf(\"%d\\n\", *p);\n```\n\n【报错/现象】\nSegmentation fault (core dumped)",
+    "output": "【报错原因】\n指针 `p` 是未初始化的野指针，没有指向任何合法内存，直接解引用 `*p = 42` 会崩溃。\n\n【定位提示】\n找到 `*p = 42` 之前声明 `int *p;` 的地方，先让 `p` 指向一个已存在的变量地址。\n\n【最小修改示例】\n```c\nint val = 0;\nint *p = &val;\n*p = 42;\nprintf(\"%d\\n\", *p);\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nint add(int a, int b) {\n    int c = a + b;\n}\n```\n\n【报错/现象】\nwarning: control reaches end of non-void function / 返回值随机",
+    "output": "【报错原因】\n函数声明返回类型是 `int`，但函数体内没有用 `return` 语句把结果返回给调用者。\n\n【定位提示】\n检查函数签名 `int add(...)` 与函数结束花括号 `}` 之间是否漏写了 `return`。\n\n【最小修改示例】\n```c\nint add(int a, int b) {\n    int c = a + b;\n    return c;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nchar c = 'a';\nprintf(\"%s\\n\", c);\n```\n\n【报错/现象】\nSegmentation fault / warning: format '%s' expects argument of type 'char *', but argument 2 has type 'int'",
+    "output": "【报错原因】\n打印单个字符应该用 `%c`，`%s` 会把字符的 ASCII 码值当成内存地址去读取字符串，导致崩溃。\n\n【定位提示】\n对照变量类型 `char c` 与 `printf` 的占位符 `%s`。\n\n【最小修改示例】\n```c\nchar c = 'a';\nprintf(\"%c\\n\", c);\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nfloat x = 3.14;\nscanf(\"%d\", &x);\n```\n\n【报错/现象】\n输入后打印 x 得到错误数值",
+    "output": "【报错原因】\n`x` 是 `float` 类型，用 `%d`（整型格式符）读取会按整数二进制格式写入内存，导致数据错乱。\n\n【定位提示】\n检查 `scanf` 的格式符是否与变量 `float` 匹配，应改为 `%f`。\n\n【最小修改示例】\n```c\nfloat x = 3.14;\nscanf(\"%f\", &x);\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\ndouble d;\nscanf(\"%f\", &d);\nprintf(\"%f\\n\", d);\n```\n\n【报错/现象】\nwarning: format '%f' expects argument of type 'float *', but argument 2 has type 'double *'",
+    "output": "【报错原因】\n`scanf` 读取 `double` 类型必须使用 `%lf`，`%f` 只用于 `float` 类型。\n\n【定位提示】\n定位 `scanf(\"%f\", &d)`，把格式符中的 `%f` 改为 `%lf`。\n\n【最小修改示例】\n```c\ndouble d;\nscanf(\"%lf\", &d);\nprintf(\"%f\\n\", d);\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nint a = 5;\nint b = 0;\nprintf(\"%d\\n\", a / b);\n```\n\n【报错/现象】\nFloating point exception (core dumped)",
+    "output": "【报错原因】\n除数 `b` 为 `0`，整型除以零会在运行时触发硬件异常并崩溃。\n\n【定位提示】\n在做 `a / b` 之前先检查分母 `b` 是否可能为 0，并加上条件保护。\n\n【最小修改示例】\n```c\nint a = 5;\nint b = 0;\nif (b != 0) {\n    printf(\"%d\\n\", a / b);\n} else {\n    printf(\"divisor cannot be zero\\n\");\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nint main() {\n    int x = 1;\n    if (x == 1) {\n        printf(\"one\\n\");\n    return 0;\n}\n```\n\n【报错/现象】\nerror: expected declaration or statement at end of input",
+    "output": "【报错原因】\n`if` 代码块缺少闭合的右花括号 `}`，导致 `main` 函数的花括号没有正确配对。\n\n【定位提示】\n从文件末尾往上数 `{` 和 `}` 的数量，在 `return 0;` 前补上 `if` 的右括号。\n\n【最小修改示例】\n```c\nint main() {\n    int x = 1;\n    if (x == 1) {\n        printf(\"one\\n\");\n    }\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nprintf(\"Hello, world!\\n\");\nint main() {\n    return 0;\n}\n```\n\n【报错/现象】\nerror: expected declaration specifiers or '...' before string constant",
+    "output": "【报错原因】\n执行语句 `printf(...)` 被写在了函数外部，C 语言要求所有可执行语句必须放在函数体 `{}` 内。\n\n【定位提示】\n将 `printf` 语句移动到 `int main() { ... }` 内部。\n\n【最小修改示例】\n```c\nint main() {\n    printf(\"Hello, world!\\n\");\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    double r = sqrt(16.0);\n    printf(\"%.1f\\n\", r);\n    return 0;\n}\n```\n\n【报错/现象】\nerror: implicit declaration of function 'sqrt'",
+    "output": "【报错原因】\n使用数学库函数 `sqrt` 前没有包含头文件 `<math.h>`。\n\n【定位提示】\n检查文件顶部的 `#include` 列表，补充 `#include <math.h>`（Linux 下编译还需加 `-lm`）。\n\n【最小修改示例】\n```c\n#include <stdio.h>\n#include <math.h>\nint main() {\n    double r = sqrt(16.0);\n    printf(\"%.1f\\n\", r);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    char a[10] = \"abc\";\n    if (a == \"abc\") {\n        printf(\"yes\\n\");\n    }\n    return 0;\n}\n```\n\n【报错/现象】\n逻辑错误：不会打印 yes",
+    "output": "【报错原因】\n在 C 语言中，`a == \"abc\"` 比较的是两个字符串的地址而不是内容，应使用 `strcmp`。\n\n【定位提示】\n引入 `<string.h>`，把 `==` 比较替换为 `strcmp(a, \"abc\") == 0`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\n#include <string.h>\nint main() {\n    char a[10] = \"abc\";\n    if (strcmp(a, \"abc\") == 0) {\n        printf(\"yes\\n\");\n    }\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int a = 1, b = 2;\n    printf(“%d\\n”, a + b);\n    return 0;\n}\n```\n\n【报错/现象】\nerror: stray '\\342' in program",
+    "output": "【报错原因】\n代码里混入了中文全角双引号 `“` 和 `”`，C 编译器只识别英文半角双引号 `\"`。\n\n【定位提示】\n检查报错提示 `stray` 所在行的引号，把中文引号替换成英文 `\"`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int a = 1, b = 2;\n    printf(\"%d\\n\", a + b);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int i = 0;\n    while (i < 5) {\n        printf(\"%d \", i);\n    }\n    return 0;\n}\n```\n\n【报错/现象】\n程序陷入死循环，不断输出 0",
+    "output": "【报错原因】\n`while` 循环体里没有修改循环控制变量 `i`，条件 `i < 5` 永远为真。\n\n【定位提示】\n在 `while` 循环体内部增加 `i++;`，保证每次循环都能向终止条件推进。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int i = 0;\n    while (i < 5) {\n        printf(\"%d \", i);\n        i++;\n    }\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int x = 2;\n    switch (x) {\n        case 1: printf(\"A\");\n        case 2: printf(\"B\");\n        case 3: printf(\"C\");\n    }\n    return 0;\n}\n```\n\n【报错/现象】\n逻辑错误：输出 BC 而不是 B",
+    "output": "【报错原因】\n`switch` 的每个 `case` 分支末尾缺少 `break;`，导致命中 `case 2` 后继续穿透执行 `case 3`。\n\n【定位提示】\n在每个不需要穿透的 `case` 分支末尾补上 `break;`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int x = 2;\n    switch (x) {\n        case 1: printf(\"A\"); break;\n        case 2: printf(\"B\"); break;\n        case 3: printf(\"C\"); break;\n    }\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int n = 5;\n    int arr[5] = {1, 2, 3, 4, 5};\n    for (int i = 0; i <= n; i++) {\n        printf(\"%d \", arr[i]);\n    }\n    return 0;\n}\n```\n\n【报错/现象】\n最后多输出一个随机垃圾值",
+    "output": "【报错原因】\n`for` 循环条件写成了 `i <= n`，当 `i == 5` 时访问了 `arr[5]`，超出合法下标 `0..4`。\n\n【定位提示】\n把循环条件 `i <= n` 改为 `i < n`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int n = 5;\n    int arr[5] = {1, 2, 3, 4, 5};\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", arr[i]);\n    }\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int a = 3;\n    int b = 4;\n    int c = 5\n    printf(\"%d\\n\", a + b + c);\n    return 0;\n}\n```\n\n【报错/现象】\nerror: expected ',' or ';' before 'printf'",
+    "output": "【报错原因】\n`int c = 5` 行尾漏写了英文分号 `;`。\n\n【定位提示】\n看 `printf` 上一行 `int c = 5` 的末尾。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int a = 3;\n    int b = 4;\n    int c = 5;\n    printf(\"%d\\n\", a + b + c);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int a;\n    scanf(\"%d\\n\", &a);\n    printf(\"%d\\n\", a);\n    return 0;\n}\n```\n\n【报错/现象】\n程序在输入数字并回车后似乎卡住不动",
+    "output": "【报错原因】\n`scanf` 格式字符串里的 `\\n` 会让它持续等待直到读到下一个非空白字符，导致看起来卡住。\n\n【定位提示】\n删掉 `scanf` 引号里的 `\\n`，只保留 `\"%d\"`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int a;\n    scanf(\"%d\", &a);\n    printf(\"%d\\n\", a);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int score = 85;\n    if (60 <= score <= 100) {\n        printf(\"pass\\n\");\n    }\n    return 0;\n}\n```\n\n【报错/现象】\nwarning: comparison of constant '100' with boolean expression is always true",
+    "output": "【报错原因】\nC 语言不支持数学里的连写比较 `60 <= score <= 100`，它会先算 `60 <= score` 得到 `0` 或 `1`，再和 `100` 比较（恒为真）。\n\n【定位提示】\n用逻辑与 `&&` 把两个比较条件拆开。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int score = 85;\n    if (score >= 60 && score <= 100) {\n        printf(\"pass\\n\");\n    }\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int x = 10;\n    if (x == 10)\n        printf(\"first\\n\");\n        printf(\"second\\n\");\n    return 0;\n}\n```\n\n【报错/现象】\n逻辑错误：x 不等于 10 时也会打印 second",
+    "output": "【报错原因】\n`if` 没有加花括号 `{}`，默认只控制紧跟的第一条语句，缩进不影响 C 语言的执行范围。\n\n【定位提示】\n把需要受 `if` 控制的两条语句用 `{}` 括起来。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int x = 10;\n    if (x == 10) {\n        printf(\"first\\n\");\n        printf(\"second\\n\");\n    }\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    char name[20];\n    scanf(\"%s\", &name);\n    printf(\"%s\\n\", name);\n    return 0;\n}\n```\n\n【报错/现象】\nwarning: format '%s' expects argument of type 'char *', but argument 2 has type 'char (*)[20]'",
+    "output": "【报错原因】\n字符数组名 `name` 在表达式中已退化为首元素地址 `char *`，不需要再加 `&`。\n\n【定位提示】\n去掉 `scanf` 中 `name` 前面的 `&`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    char name[20];\n    scanf(\"%19s\", name);\n    printf(\"%s\\n\", name);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int a[3] = {1, 2, 3};\n    int b[3];\n    b = a;\n    return 0;\n}\n```\n\n【报错/现象】\nerror: assignment to expression with array type",
+    "output": "【报错原因】\nC 语言中数组名是不可赋值的地址常量，不能用 `=` 直接整体拷贝数组。\n\n【定位提示】\n使用 `for` 循环逐元素复制，或使用 `<string.h>` 中的 `memcpy`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int a[3] = {1, 2, 3};\n    int b[3];\n    for (int i = 0; i < 3; i++) {\n        b[i] = a[i];\n    }\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    printf(\"sum=%d\\n\", 1 + 2);\n    return 0;\n}\nint helper() { return 1; }\n```\n\n【报错/现象】\n（补充）假设在 main 中调用了 helper：warning: implicit declaration of function 'helper'",
+    "output": "【报错原因】\n在 `main` 中调用定义在后面的函数 `helper` 时，编译器尚未看到它的声明。\n\n【定位提示】\n在 `main` 函数之前添加函数原型声明 `int helper(void);`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint helper(void);\nint main() {\n    printf(\"sum=%d\\n\", helper() + 2);\n    return 0;\n}\nint helper(void) { return 1; }\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int n;\n    n = 5;\n    int arr[n] = {1, 2, 3, 4, 5};\n    printf(\"%d\\n\", arr[0]);\n    return 0;\n}\n```\n\n【报错/现象】\nerror: variable-sized object may not be initialized",
+    "output": "【报错原因】\n变长数组（VLA）的长度在运行期决定，C 标准不允许在定义时用 `{...}` 初始化列表赋值。\n\n【定位提示】\n使用常量或 `#define` 指定数组长度。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    const int n = 5;\n    int arr[5] = {1, 2, 3, 4, 5};\n    printf(\"%d\\n\", arr[0]);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\n#include <stdlib.h>\nint main() {\n    int *p = (int *)malloc(5 * sizeof(int));\n    p[0] = 10;\n    printf(\"%d\\n\", p[0]);\n    free(p);\n    printf(\"%d\\n\", p[0]);\n    return 0;\n}\n```\n\n【报错/现象】\nUse-after-free（释放后使用未定义行为）",
+    "output": "【报错原因】\n调用 `free(p)` 释放堆内存后再次访问 `p[0]`，此时指针已成为悬空指针。\n\n【定位提示】\n先完成所有读取打印操作，最后再调用 `free(p)` 并将 `p` 置为 `NULL`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\n#include <stdlib.h>\nint main() {\n    int *p = (int *)malloc(5 * sizeof(int));\n    if (p == NULL) return 1;\n    p[0] = 10;\n    printf(\"%d\\n\", p[0]);\n    free(p);\n    p = NULL;\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    const int x = 10;\n    x = 20;\n    return 0;\n}\n```\n\n【报错/现象】\nerror: assignment of read-only variable 'x'",
+    "output": "【报错原因】\n`x` 被声明为 `const` 只读常量，初始化后不能再被重新赋值。\n\n【定位提示】\n如果确实需要修改 `x` 的值，去掉 `const` 修饰符。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int x = 10;\n    x = 20;\n    printf(\"%d\\n\", x);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int num = 5;\n    printf(\"%d\\n\", Num);\n    return 0;\n}\n```\n\n【报错/现象】\nerror: 'Num' undeclared (first use in this function)",
+    "output": "【报错原因】\nC 语言区分大小写，声明的是小写 `num`，但打印时误写成了首字母大写的 `Num`。\n\n【定位提示】\n核对变量名拼写和大小写，统一改为 `num`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int num = 5;\n    printf(\"%d\\n\", num);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nvoid swap(int a, int b) {\n    int t = a; a = b; b = t;\n}\nint main() {\n    int x = 1, y = 2;\n    swap(x, y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}\n```\n\n【报错/现象】\n输出结果仍是 1 2，没有交换成功",
+    "output": "【报错原因】\nC 语言函数默认是值传递，`swap` 修改的只是 `x`、`y` 的副本，不会影响原变量。\n\n【定位提示】\n把参数改成指针 `int *a, int *b`，调用时传入地址 `&x, &y`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nvoid swap(int *a, int *b) {\n    int t = *a; *a = *b; *b = t;\n}\nint main() {\n    int x = 1, y = 2;\n    swap(&x, &y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int x = 0;\n    while (x = 1) {\n        printf(\"loop\\n\");\n        break;\n    }\n    return 0;\n}\n```\n\n【报错/现象】\nwarning: suggest parentheses around assignment used as truth value",
+    "output": "【报错原因】\n`while (x = 1)` 把赋值运算符 `=` 当成条件判断了，如果 intended 是比较相等应写 `==`。\n\n【定位提示】\n确认条件是想判断是否相等，将 `=` 改为 `==`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int x = 0;\n    while (x == 1) {\n        printf(\"loop\\n\");\n        break;\n    }\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\n#define SQUARE(x) x * x\nint main() {\n    printf(\"%d\\n\", SQUARE(1 + 2));\n    return 0;\n}\n```\n\n【报错/现象】\n输出结果是 5 而不是预期的 9",
+    "output": "【报错原因】\n宏是纯文本替换，`SQUARE(1 + 2)` 展开成 `1 + 2 * 1 + 2 = 5`，缺少括号保护优先级。\n\n【定位提示】\n在宏定义中给每个参数和整个表达式都加上圆括号。\n\n【最小修改示例】\n```c\n#include <stdio.h>\n#define SQUARE(x) ((x) * (x))\nint main() {\n    printf(\"%d\\n\", SQUARE(1 + 2));\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int a = 10, b = 20;\n    printf(\"%d\\n\", a b);\n    return 0;\n}\n```\n\n【报错/现象】\nerror: expected ')' before 'b'",
+    "output": "【报错原因】\n`a` 和 `b` 之间漏写了运算符（如 `+`），导致编译器不知道该如何处理两个连续的标识符。\n\n【定位提示】\n检查 `a b` 之间是否漏写了 `+`、`-`、`*` 或逗号 `,`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int a = 10, b = 20;\n    printf(\"%d\\n\", a + b);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    for (int i = 0; i < 3; i++) {\n        int k = i * 2;\n    }\n    printf(\"%d\\n\", k);\n    return 0;\n}\n```\n\n【报错/现象】\nerror: 'k' undeclared (first use in this function)",
+    "output": "【报错原因】\n变量 `k` 是在 `for` 循环的花括号内部声明的局部变量，循环结束后作用域就失效了。\n\n【定位提示】\n把 `int k = 0;` 的声明移到 `for` 循环外面。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int k = 0;\n    for (int i = 0; i < 3; i++) {\n        k = i * 2;\n    }\n    printf(\"%d\\n\", k);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    char ch = \"A\";\n    printf(\"%c\\n\", ch);\n    return 0;\n}\n```\n\n【报错/现象】\nwarning: initialization of 'char' from 'char *' makes integer from pointer without a cast",
+    "output": "【报错原因】\n双引号 `\"A\"` 表示字符串（类型 `char *`），单个字符应该用英文单引号 `'A'`。\n\n【定位提示】\n将 `\"A\"` 改为 `'A'`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    char ch = 'A';\n    printf(\"%c\\n\", ch);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int arr[3] = {10, 20, 30};\n    int *p = arr;\n    printf(\"%d\\n\", *p + 1);\n    return 0;\n}\n```\n\n【报错/现象】\n逻辑错误：想打印第二个元素 20，但实际打印了 11",
+    "output": "【报错原因】\n解引用运算符 `*` 的优先级高于 `+`，`*p + 1` 等价于 `(*p) + 1 = 11`。\n\n【定位提示】\n想访问下一个元素应写成 `*(p + 1)` 或 `p[1]`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int arr[3] = {10, 20, 30};\n    int *p = arr;\n    printf(\"%d\\n\", *(p + 1));\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nstruct Point { int x; int y; }\nint main() {\n    struct Point p = {1, 2};\n    printf(\"%d\\n\", p.x);\n    return 0;\n}\n```\n\n【报错/现象】\nerror: expected ';' before 'int' (或 expected identifier)",
+    "output": "【报错原因】\nC 语言中 `struct` 定义的右花括号 `}` 后面必须加一个分号 `;`。\n\n【定位提示】\n定位 `struct Point { int x; int y; }` 的闭合花括号 `}`，在后面补上 `;`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nstruct Point { int x; int y; };\nint main() {\n    struct Point p = {1, 2};\n    printf(\"%d\\n\", p.x);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\n#include <string.h>\nint main() {\n    char src[] = \"hi\";\n    char dst[3];\n    dst = src;\n    printf(\"%s\\n\", dst);\n    return 0;\n}\n```\n\n【报错/现象】\nerror: assignment to expression with array type",
+    "output": "【报错原因】\nC 语言字符串数组不能直接用 `=` 赋值，需要用 `strcpy` 或 `strncpy` 复制内容。\n\n【定位提示】\n把 `dst = src;` 改为 `strcpy(dst, src);`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\n#include <string.h>\nint main() {\n    char src[] = \"hi\";\n    char dst[3];\n    strcpy(dst, src);\n    printf(\"%s\\n\", dst);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int x = 1;\n    int x = 2;\n    printf(\"%d\\n\", x);\n    return 0;\n}\n```\n\n【报错/现象】\nerror: redefinition of 'x'",
+    "output": "【报错原因】\n在同一作用域内重复声明了两次同名变量 `x`，第二次只需要赋值不需要再写 `int`。\n\n【定位提示】\n删掉第二次 `int x = 2;` 前面的类型关键字 `int`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int x = 1;\n    x = 2;\n    printf(\"%d\\n\", x);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int a = 5, b = 3;\n    if (a > b) printf(\"a\") else printf(\"b\");\n    return 0;\n}\n```\n\n【报错/现象】\nerror: expected ';' before 'else'",
+    "output": "【报错原因】\n`if` 分支的 `printf(\"a\")` 末尾缺少英文分号 `;`。\n\n【定位提示】\n在 `else` 之前的语句末尾补上分号 `;`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int a = 5, b = 3;\n    if (a > b) printf(\"a\"); else printf(\"b\");\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    FILE *fp = fopen(\"test.txt\", \"r\");\n    char buf[64];\n    fgets(buf, sizeof(buf), fp);\n    fclose(fp);\n    return 0;\n}\n```\n\n【报错/现象】\n当 test.txt 不存在时发生 Segmentation fault",
+    "output": "【报错原因】\n`fopen` 打开文件失败会返回 `NULL`，未判空直接传给 `fgets` 会导致空指针解引用崩溃。\n\n【定位提示】\n在调用 `fgets` 前判断 `if (fp == NULL)` 并提前返回错误。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    FILE *fp = fopen(\"test.txt\", \"r\");\n    if (fp == NULL) {\n        perror(\"fopen\");\n        return 1;\n    }\n    char buf[64];\n    fgets(buf, sizeof(buf), fp);\n    fclose(fp);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    unsigned int i;\n    for (i = 3; i >= 0; i--) {\n        printf(\"%u \", i);\n    }\n    return 0;\n}\n```\n\n【报错/现象】\n程序陷入死循环（输出 3 2 1 0 4294967295 ...）",
+    "output": "【报错原因】\n`unsigned int` 无符号整数不能为负数，`0 - 1` 会下溢回绕为最大正整数，导致 `i >= 0` 恒为真。\n\n【定位提示】\n将循环变量 `i` 的类型改为有符号的 `int`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int i;\n    for (i = 3; i >= 0; i--) {\n        printf(\"%d \", i);\n    }\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int a = 10;\n    printf(\"value = %d\\n\", &a);\n    return 0;\n}\n```\n\n【报错/现象】\nwarning: format '%d' expects argument of type 'int', but argument 2 has type 'int *'",
+    "output": "【报错原因】\n`printf` 打印变量值时不需要加 `&`，加 `&` 会传入地址（指针）而不是整数值。\n\n【定位提示】\n去掉 `printf` 参数中 `a` 前面的 `&`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int a = 10;\n    printf(\"value = %d\\n\", a);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int arr[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    printf(\"%d\\n\", arr[2][0]);\n    return 0;\n}\n```\n\n【报错/现象】\n运行结果错误或触发越界访问",
+    "output": "【报错原因】\n2 行 3 列的二维数组行下标范围是 `0..1`，访问 `arr[2][0]` 属于行下标越界。\n\n【定位提示】\n检查行下标，第二行第一列元素应写 `arr[1][0]`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int arr[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    printf(\"%d\\n\", arr[1][0]);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int a = 7;\n    int b = 2;\n    printf(\"%d\\n\", a % 2.0);\n    return 0;\n}\n```\n\n【报错/现象】\nerror: invalid operands to binary % (have 'int' and 'double')",
+    "output": "【报错原因】\n取模运算符 `%` 只能用于整数类型操作数，不能用于浮点数 `2.0`。\n\n【定位提示】\n把 `2.0` 改成整数 `2`（若要浮点取余则使用 `fmod`）。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int a = 7;\n    printf(\"%d\\n\", a % 2);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\n#include <stdlib.h>\nint main() {\n    int *p = malloc(10);\n    p[5] = 1;\n    free(p);\n    return 0;\n}\n```\n\n【报错/现象】\n堆缓冲区溢出（Heap Buffer Overflow）",
+    "output": "【报错原因】\n`malloc(10)` 只分配了 10 个字节，不是 10 个 `int`（通常是 40 字节），写 `p[5]` 已经越界。\n\n【定位提示】\n分配数组空间时必须乘以 `sizeof(int)`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\n#include <stdlib.h>\nint main() {\n    int *p = malloc(10 * sizeof(int));\n    if (p == NULL) return 1;\n    p[5] = 1;\n    free(p);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int a = 5;\n    int b = 10;\n    int max = a > b : a ? b;\n    printf(\"%d\\n\", max);\n    return 0;\n}\n```\n\n【报错/现象】\nerror: expected ';' before ':' token",
+    "output": "【报错原因】\n三元条件运算符的顺序写反了，正确语法是 `条件 ? 值1 : 值2`。\n\n【定位提示】\n交换 `:` 和 `?` 的位置。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int a = 5;\n    int b = 10;\n    int max = a > b ? a : b;\n    printf(\"%d\\n\", max);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int a = 1;\n    int b = 2;\n    if (a == 1 & b == 2) {\n        printf(\"both\\n\");\n    }\n    return 0;\n}\n```\n\n【报错/现象】\n（潜在逻辑陷阱）误把按位与 `&` 当成逻辑与 `&&`",
+    "output": "【报错原因】\n单 `&` 是按位与，不会短路求值；判断两个布尔条件同时成立应使用双 `&&`。\n\n【定位提示】\n把条件表达式里的 `&` 改为 `&&`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int a = 1;\n    int b = 2;\n    if (a == 1 && b == 2) {\n        printf(\"both\\n\");\n    }\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int a = 1;\n    int b = 0;\n    if (a == 1 | b == 1) {\n        printf(\"either\\n\");\n    }\n    return 0;\n}\n```\n\n【报错/现象】\n（潜在逻辑陷阱）误把按位或 `|` 当成逻辑或 `||`",
+    "output": "【报错原因】\n单 `|` 是按位或，不会短路求值；判断两个条件任一成立应使用双 `||`。\n\n【定位提示】\n把条件表达式里的 `|` 改为 `||`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int a = 1;\n    int b = 0;\n    if (a == 1 || b == 1) {\n        printf(\"either\\n\");\n    }\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    char s[] = \"hello\";\n    printf(\"%zu\\n\", strlen(s));\n    return 0;\n}\n```\n\n【报错/现象】\nerror: implicit declaration of function 'strlen'",
+    "output": "【报错原因】\n使用字符串长度函数 `strlen` 前没有包含头文件 `<string.h>`。\n\n【定位提示】\n在文件开头添加 `#include <string.h>`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\n#include <string.h>\nint main() {\n    char s[] = \"hello\";\n    printf(\"%zu\\n\", strlen(s));\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int *p = NULL;\n    printf(\"%d\\n\", *p);\n    return 0;\n}\n```\n\n【报错/现象】\nSegmentation fault (core dumped)",
+    "output": "【报错原因】\n指针 `p` 的值是 `NULL`（空指针），解引用 `*p` 会访问非法地址 0x0 导致崩溃。\n\n【定位提示】\n在解引用前让 `p` 指向有效变量，或先判空 `if (p != NULL)`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int x = 10;\n    int *p = &x;\n    if (p != NULL) {\n        printf(\"%d\\n\", *p);\n    }\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int n = 5;\n    printf(\"%d\\n\", n * 2)\n}\n```\n\n【报错/现象】\nerror: expected ';' before '}' token",
+    "output": "【报错原因】\n`printf(\"%d\\n\", n * 2)` 末尾缺少分号 `;`，此外 `main` 函数建议显式 `return 0;`。\n\n【定位提示】\n在 `printf` 语句末尾补上 `;`，并在结束前加上 `return 0;`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int n = 5;\n    printf(\"%d\\n\", n * 2);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    float f = 1.5f;\n    printf(\"%d\\n\", f);\n    return 0;\n}\n```\n\n【报错/现象】\nwarning: format '%d' expects argument of type 'int', but argument 2 has type 'double'",
+    "output": "【报错原因】\n`f` 是浮点数，用 `%d` 打印会按整数解析浮点位模式，输出完全错误的结果。\n\n【定位提示】\n将 `printf` 的格式符 `%d` 改为 `%f`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    float f = 1.5f;\n    printf(\"%f\\n\", f);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int a = 1;\n    switch (a) {\n        case 1:\n            int y = 2;\n            printf(\"%d\\n\", y);\n            break;\n    }\n    return 0;\n}\n```\n\n【报错/现象】\nerror: a label can only be part of a statement and a declaration is not a statement (C99/C11)",
+    "output": "【报错原因】\n在 C23 之前，不能在 `case 1:` 标签后直接写变量声明，需要用 `{}` 形成独立代码块。\n\n【定位提示】\n把 `case 1:` 后面的声明和语句包在一对花括号 `{}` 中。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int a = 1;\n    switch (a) {\n        case 1: {\n            int y = 2;\n            printf(\"%d\\n\", y);\n            break;\n        }\n    }\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int x = 10;\n    printf(\"%d\\n\", x++ + ++x);\n    return 0;\n}\n```\n\n【报错/现象】\nwarning: operation on 'x' may be undefined [-Wsequence-point]",
+    "output": "【报错原因】\n在同一个表达式中对同一变量 `x` 多次修改且没有序列点，属于 C 语言未定义行为。\n\n【定位提示】\n把自增操作拆分成独立的语句，使执行顺序明确。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int x = 10;\n    int a = x++;\n    int b = ++x;\n    printf(\"%d\\n\", a + b);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int i;\n    for (i = 0; i < 5; i++) {\n        if (i == 2) continue;\n        printf(\"%d \", i);\n    }\n    return 0;\n}\n```\n\n【报错/现象】\n（对比理解）学生误以为 continue 会跳出整个循环，实际输出 0 1 3 4",
+    "output": "【报错原因】\n`continue` 只会跳过当前这一次循环的剩余语句并继续下一次迭代，要彻底结束循环应使用 `break`。\n\n【定位提示】\n如果希望打印到 1 就停止整个循环，把 `continue` 换成 `break`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int i;\n    for (i = 0; i < 5; i++) {\n        if (i == 2) break;\n        printf(\"%d \", i);\n    }\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int a = 2, b = 3;\n    int c = (a + b;\n    printf(\"%d\\n\", c);\n    return 0;\n}\n```\n\n【报错/现象】\nerror: expected ')' before ';' token",
+    "output": "【报错原因】\n`(a + b` 缺少配对的右圆括号 `)`。\n\n【定位提示】\n检查 `;` 前面的左括号 `(` 是否都已闭合。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int a = 2, b = 3;\n    int c = (a + b);\n    printf(\"%d\\n\", c);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    long long x = 10000000000LL;\n    printf(\"%d\\n\", x);\n    return 0;\n}\n```\n\n【报错/现象】\nwarning: format '%d' expects argument of type 'int', but argument 2 has type 'long long int'",
+    "output": "【报错原因】\n`long long` 超过 `int` 范围，使用 `%d` 会截断并输出错误数字，必须使用 `%lld`。\n\n【定位提示】\n把 `printf` 的格式符 `%d` 改为 `%lld`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    long long x = 10000000000LL;\n    printf(\"%lld\\n\", x);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\n#include <stdio.h>\nint main() {\n    int a = 1, b = 2;\n    int p = &a;\n    printf(\"%d\\n\", p);\n    return 0;\n}\n```\n\n【报错/现象】\nwarning: initialization of 'int' from 'int *' makes integer from pointer without a cast",
+    "output": "【报错原因】\n`&a` 的类型是 `int *`（指向整数的指针），不能存进普通 `int` 变量 `p` 里。\n\n【定位提示】\n将 `p` 的声明类型改为 `int *`，打印值时解引用 `*p`。\n\n【最小修改示例】\n```c\n#include <stdio.h>\nint main() {\n    int a = 1;\n    int *p = &a;\n    printf(\"%d\\n\", *p);\n    return 0;\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nfor i in range(3):\nprint(i)\n```\n\n【报错/现象】\nIndentationError: expected an indented block after 'for' statement on line 1",
+    "output": "【报错原因】\nPython 依靠缩进划分代码块，`for` 语句下一行必须缩进（通常 4 个空格）。\n\n【定位提示】\n在 `print(i)` 前面加上 4 个空格的缩进。\n\n【最小修改示例】\n```python\nfor i in range(3):\n    print(i)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nd = {'name': 'Alice', 'age': 18}\nprint(d['score'])\n```\n\n【报错/现象】\nKeyError: 'score'",
+    "output": "【报错原因】\n字典 `d` 中不存在键 `'score'`，直接用方括号 `d['score']` 访问会抛出 `KeyError`。\n\n【定位提示】\n先确认键名拼写是否正确；若键可能不存在，改用 `d.get('score', 0)` 安全读取。\n\n【最小修改示例】\n```python\nd = {'name': 'Alice', 'age': 18}\nprint(d.get('score', 0))\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nage = 18\nprint('Age: ' + age)\n```\n\n【报错/现象】\nTypeError: can only concatenate str (not \"int\") to str",
+    "output": "【报错原因】\nPython 不允许字符串和整数直接用 `+` 拼接，需要先把整数转成字符串或使用 f-string。\n\n【定位提示】\n在 `'Age: ' + age` 中用 `str(age)` 转换，或改成 `f'Age: {age}'`。\n\n【最小修改示例】\n```python\nage = 18\nprint(f'Age: {age}')\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nnums = [10, 20, 30]\nprint(nums[3])\n```\n\n【报错/现象】\nIndexError: list index out of range",
+    "output": "【报错原因】\n长度为 3 的列表合法下标是 `0`、`1`、`2`，访问 `nums[3]` 越界了。\n\n【定位提示】\n若想取最后一个元素，使用 `nums[2]` 或更Pythonic的 `nums[-1]`。\n\n【最小修改示例】\n```python\nnums = [10, 20, 30]\nprint(nums[-1])\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nif x == 1\n    print('one')\n```\n\n【报错/现象】\nSyntaxError: expected ':'",
+    "output": "【报错原因】\n`if` 条件行末尾缺少英文冒号 `:`。\n\n【定位提示】\n检查报错箭头指向的行尾，在 `if x == 1` 后补上 `:`。\n\n【最小修改示例】\n```python\nx = 1\nif x == 1:\n    print('one')\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nprint(message)\n```\n\n【报错/现象】\nNameError: name 'message' is not defined",
+    "output": "【报错原因】\n变量 `message` 在使用前没有被定义或赋值（也可能是拼写错误）。\n\n【定位提示】\n在 `print(message)` 之前先定义变量 `message`。\n\n【最小修改示例】\n```python\nmessage = 'hello'\nprint(message)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nnum = int('12.5')\n```\n\n【报错/现象】\nValueError: invalid literal for int() with base 10: '12.5'",
+    "output": "【报错原因】\n`int()` 不能直接把带小数点的字符串 `'12.5'` 转成整数，需要先用 `float()` 解析。\n\n【定位提示】\n先调用 `float('12.5')`，需要整数再包一层 `int(...)`。\n\n【最小修改示例】\n```python\nnum = int(float('12.5'))\nprint(num)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nlst = [3, 1, 2]\nnew_lst = lst.sort()\nprint(new_lst[0])\n```\n\n【报错/现象】\nTypeError: 'NoneType' object is not subscriptable",
+    "output": "【报错原因】\n`list.sort()` 会原地修改列表并返回 `None`，所以 `new_lst` 的值是 `None`。\n\n【定位提示】\n若想保留新列表应使用内置函数 `sorted(lst)`。\n\n【最小修改示例】\n```python\nlst = [3, 1, 2]\nnew_lst = sorted(lst)\nprint(new_lst[0])\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ns = 'hello'\ns[0] = 'H'\n```\n\n【报错/现象】\nTypeError: 'str' object does not support item assignment",
+    "output": "【报错原因】\nPython 中的字符串是不可变对象，不能通过下标直接修改其中某个字符。\n\n【定位提示】\n用切片拼接生成一个新字符串，例如 `'H' + s[1:]`。\n\n【最小修改示例】\n```python\ns = 'hello'\ns = 'H' + s[1:]\nprint(s)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nt = (1, 2, 3)\nt.append(4)\n```\n\n【报错/现象】\nAttributeError: 'tuple' object has no attribute 'append'",
+    "output": "【报错原因】\n元组 `tuple` 是不可变序列，没有 `append` 方法。\n\n【定位提示】\n如果需要动态增删元素，先把元组改成列表 `[1, 2, 3]`。\n\n【最小修改示例】\n```python\nt = [1, 2, 3]\nt.append(4)\nprint(t)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\na = input('Enter a number: ')\nprint(a + 1)\n```\n\n【报错/现象】\nTypeError: can only concatenate str (not \"int\") to str",
+    "output": "【报错原因】\n`input()` 始终返回字符串类型，即使输入的是数字也不能直接加 `1`。\n\n【定位提示】\n把 `input(...)` 的返回值用 `int()` 或 `float()` 转换成数值类型。\n\n【最小修改示例】\n```python\na = int(input('Enter a number: '))\nprint(a + 1)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ndef add(a, b):\n    return a + b\nprint(add(1))\n```\n\n【报错/现象】\nTypeError: add() missing 1 required positional argument: 'b'",
+    "output": "【报错原因】\n函数 `add` 需要 2 个参数 `a` 和 `b`，调用时只传了 1 个。\n\n【定位提示】\n补全第二个实参，或给 `b` 设置默认值。\n\n【最小修改示例】\n```python\ndef add(a, b):\n    return a + b\nprint(add(1, 2))\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nnums = [1, 2, 3]\nfor i in range(len(nums) + 1):\n    print(nums[i])\n```\n\n【报错/现象】\nIndexError: list index out of range",
+    "output": "【报错原因】\n`range(len(nums) + 1)` 会生成 `0, 1, 2, 3`，最后一次 `nums[3]` 越界。\n\n【定位提示】\n去掉 `+ 1`，改成 `range(len(nums))`。\n\n【最小修改示例】\n```python\nnums = [1, 2, 3]\nfor i in range(len(nums)):\n    print(nums[i])\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nx = 10\ny = 0\nprint(x / y)\n```\n\n【报错/现象】\nZeroDivisionError: division by zero",
+    "output": "【报错原因】\n除数 `y` 为 `0`，Python 除法会抛出 `ZeroDivisionError`。\n\n【定位提示】\n在执行 `x / y` 之前先判断 `y != 0`。\n\n【最小修改示例】\n```python\nx = 10\ny = 0\nif y != 0:\n    print(x / y)\nelse:\n    print('cannot divide by zero')\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nx = 5\nif x = 5:\n    print('ok')\n```\n\n【报错/现象】\nSyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?",
+    "output": "【报错原因】\n在 `if` 条件中把比较运算符 `==` 误写成了赋值运算符 `=`。\n\n【定位提示】\n将 `if x = 5:` 改为 `if x == 5:`。\n\n【最小修改示例】\n```python\nx = 5\nif x == 5:\n    print('ok')\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nprint('hello')\n```\n\n【报错/现象】\n（对比：中文括号）SyntaxError: invalid character '（' (U+FF08)",
+    "output": "【报错原因】\n假设写成了 `print（'hello'）`：使用了中文全角括号 `（）`，Python 语法只接受英文半角 `()`。\n\n【定位提示】\n将中文全角括号替换成英文半角括号 `()`。\n\n【最小修改示例】\n```python\nprint('hello')\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ndef greet():\n    msg = 'hi'\nprint(msg)\n```\n\n【报错/现象】\nNameError: name 'msg' is not defined",
+    "output": "【报错原因】\n`msg` 是在函数 `greet` 内部定义的局部变量，函数外部无法直接访问。\n\n【定位提示】\n让函数 `return msg`，并在调用处接收返回值。\n\n【最小修改示例】\n```python\ndef greet():\n    msg = 'hi'\n    return msg\nprint(greet())\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nnums = [1, 2, 3, 4]\nfor n in nums:\n    if n % 2 == 0:\n        nums.remove(n)\nprint(nums)\n```\n\n【报错/现象】\n逻辑陷阱：遍历列表时删除元素容易跳过相邻元素",
+    "output": "【报错原因】\n在遍历原列表 `nums` 的同时执行 `remove`，会导致后续元素下标前移，迭代器可能跳过某些元素。\n\n【定位提示】\n改为遍历列表副本 `nums[:]` 或直接用列表推导式过滤。\n\n【最小修改示例】\n```python\nnums = [1, 2, 3, 4]\nnums = [n for n in nums if n % 2 != 0]\nprint(nums)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ndef add_item(x, items=[]):\n    items.append(x)\n    return items\n```\n\n【报错/现象】\n逻辑错误：多次调用会共享同一个默认列表",
+    "output": "【报错原因】\nPython 默认参数在函数定义时只求值一次，使用可变对象 `[]` 作为默认值会导致跨调用状态污染。\n\n【定位提示】\n把默认值改为 `None`，在函数体内判断并新建列表。\n\n【最小修改示例】\n```python\ndef add_item(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\na = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)\n```\n\n【报错/现象】\n逻辑错误：只想改 b，结果 a 也变成了 [1, 2, 3, 4]",
+    "output": "【报错原因】\n`b = a` 只是让 `b` 指向同一个列表对象，并没有创建拷贝。\n\n【定位提示】\n使用 `b = a.copy()` 或 `b = a[:]` 创建浅拷贝。\n\n【最小修改示例】\n```python\na = [1, 2, 3]\nb = a.copy()\nb.append(4)\nprint(a)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ns = 'abc'\nprint(s.length())\n```\n\n【报错/现象】\nAttributeError: 'str' object has no attribute 'length'",
+    "output": "【报错原因】\nPython 中字符串没有 `.length()` 方法，求长度应使用内置函数 `len()`。\n\n【定位提示】\n将 `s.length()` 改为 `len(s)`。\n\n【最小修改示例】\n```python\ns = 'abc'\nprint(len(s))\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nlst = [1, 2, 3]\nprint(lst.push(4))\n```\n\n【报错/现象】\nAttributeError: 'list' object has no attribute 'push'",
+    "output": "【报错原因】\nPython 列表添加末尾元素的方法叫 `append`，不是 `push`。\n\n【定位提示】\n调用 `lst.append(4)` 后再打印列表。\n\n【最小修改示例】\n```python\nlst = [1, 2, 3]\nlst.append(4)\nprint(lst)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nx = None\nprint(x.strip())\n```\n\n【报错/现象】\nAttributeError: 'NoneType' object has no attribute 'strip'",
+    "output": "【报错原因】\n变量 `x` 的值是 `None`，它没有字符串的 `.strip()` 方法。\n\n【定位提示】\n在调用 `.strip()` 前先检查 `x is not None`。\n\n【最小修改示例】\n```python\nx = None\nif x is not None:\n    print(x.strip())\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\na, b = [1, 2, 3]\n```\n\n【报错/现象】\nValueError: too many values to unpack (expected 2)",
+    "output": "【报错原因】\n左侧有 2 个变量解包，但右侧列表有 3 个元素，数量不匹配。\n\n【定位提示】\n补齐左侧变量，或用带星号的变量接收剩余元素。\n\n【最小修改示例】\n```python\na, b, *rest = [1, 2, 3]\nprint(a, b)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\na, b, c = [1, 2]\n```\n\n【报错/现象】\nValueError: not enough values to unpack (expected 3, got 2)",
+    "output": "【报错原因】\n左侧需要 3 个值，但右侧列表只有 2 个元素。\n\n【定位提示】\n确保左右两边元素个数一致。\n\n【最小修改示例】\n```python\na, b = [1, 2]\nprint(a, b)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nf = open('missing.txt', 'r')\nprint(f.read())\n```\n\n【报错/现象】\nFileNotFoundError: [Errno 2] No such file or directory: 'missing.txt'",
+    "output": "【报错原因】\n当前工作目录下找不到 `missing.txt` 文件，直接以读模式打开会报错。\n\n【定位提示】\n检查文件路径是否正确，并加上 `try...except FileNotFoundError` 与 `with` 上下文管理。\n\n【最小修改示例】\n```python\ntry:\n    with open('missing.txt', 'r', encoding='utf-8') as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print('file not found')\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nimport numpyy as np\n```\n\n【报错/现象】\nModuleNotFoundError: No module named 'numpyy'",
+    "output": "【报错原因】\n模块名拼写错误（多打了一个 `y`），或该第三方库尚未在当前 Python 环境中安装。\n\n【定位提示】\n把模块名修正为 `numpy`（如未安装则先 `pip install numpy`）。\n\n【最小修改示例】\n```python\nimport numpy as np\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ndef f():\n    return 1\n    print('after return')\n```\n\n【报错/现象】\n逻辑问题：'after return' 永远不会被执行",
+    "output": "【报错原因】\n`return` 语句会立刻结束函数执行，写在它后面的代码属于不可达代码。\n\n【定位提示】\n把需要执行的 `print` 移到 `return` 之前。\n\n【最小修改示例】\n```python\ndef f():\n    print('before return')\n    return 1\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ni = 0\nwhile i < 3:\n    print(i)\n```\n\n【报错/现象】\n死循环：一直输出 0",
+    "output": "【报错原因】\n`while` 循环体中没有更新 `i`，条件 `i < 3` 永远为真。\n\n【定位提示】\n在循环体末尾加上 `i += 1`。\n\n【最小修改示例】\n```python\ni = 0\nwhile i < 3:\n    print(i)\n    i += 1\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nd = {1: 'a', 2: 'b'}\nfor k, v in d:\n    print(k, v)\n```\n\n【报错/现象】\nTypeError: cannot unpack non-iterable int object",
+    "output": "【报错原因】\n直接遍历字典 `for x in d:` 得到的是键（整数 `1`），无法解包成 `k, v`。\n\n【定位提示】\n改为遍历 `d.items()` 才能同时拿到键和值。\n\n【最小修改示例】\n```python\nd = {1: 'a', 2: 'b'}\nfor k, v in d.items():\n    print(k, v)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nwords = ['a', 'b', 'c']\nprint('-'.join([1, 2, 3]))\n```\n\n【报错/现象】\nTypeError: sequence item 0: expected str instance, int found",
+    "output": "【报错原因】\n`str.join()` 要求可迭代对象里的每个元素都是字符串，不能直接连接整数。\n\n【定位提示】\n用 `map(str, ...)` 或生成器先把元素转成字符串。\n\n【最小修改示例】\n```python\nprint('-'.join(str(x) for x in [1, 2, 3]))\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nx = 10\ndef inc():\n    x += 1\ninc()\n```\n\n【报错/现象】\nUnboundLocalError: cannot access local variable 'x' where it is not associated with a value",
+    "output": "【报错原因】\n函数内部出现了 `x += 1` 赋值，Python 会把 `x` 视为局部变量，读取其原值时尚未绑定。\n\n【定位提示】\n更推荐的做法是将 `x` 作为参数传入并返回新值。\n\n【最小修改示例】\n```python\nx = 10\ndef inc(val):\n    return val + 1\nx = inc(x)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nprint(int('abc'))\n```\n\n【报错/现象】\nValueError: invalid literal for int() with base 10: 'abc'",
+    "output": "【报错原因】\n`'abc'` 不是合法的十进制数字字符串，无法用 `int()` 转换。\n\n【定位提示】\n在转换前用 `try...except ValueError` 捕获非法输入。\n\n【最小修改示例】\n```python\nraw = 'abc'\ntry:\n    print(int(raw))\nexcept ValueError:\n    print('invalid integer')\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ns = set()\ns.add([1, 2])\n```\n\n【报错/现象】\nTypeError: unhashable type: 'list'",
+    "output": "【报错原因】\n集合 `set` 的元素必须是可哈希（不可变）的，列表是可变类型不能放入集合。\n\n【定位提示】\n把列表 `[1, 2]` 改成元组 `(1, 2)`。\n\n【最小修改示例】\n```python\ns = set()\ns.add((1, 2))\nprint(s)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nd = {[1, 2]: 'val'}\n```\n\n【报错/现象】\nTypeError: unhashable type: 'list'",
+    "output": "【报错原因】\n字典的键必须是可哈希对象，列表不能作为字典的键。\n\n【定位提示】\n改用不可变的元组 `(1, 2)` 作为键。\n\n【最小修改示例】\n```python\nd = {(1, 2): 'val'}\nprint(d)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nprint('hello' * 2.5)\n```\n\n【报错/现象】\nTypeError: can't multiply sequence by non-int of type 'float'",
+    "output": "【报错原因】\n字符串重复运算符 `*` 右侧必须是整数，不能是浮点数 `2.5`。\n\n【定位提示】\n把 `2.5` 改为整数 `2`。\n\n【最小修改示例】\n```python\nprint('hello' * 2)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ndef calc(a, b):\n    c = a + b\nprint(calc(2, 3))\n```\n\n【报错/现象】\n输出 None 而不是 5",
+    "output": "【报错原因】\n函数 `calc` 没有写 `return` 语句，Python 默认返回 `None`。\n\n【定位提示】\n在函数末尾加上 `return c`。\n\n【最小修改示例】\n```python\ndef calc(a, b):\n    c = a + b\n    return c\nprint(calc(2, 3))\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nfor i in range(1, 5):\n\tprint(i)\n    print(i * 2)\n```\n\n【报错/现象】\nTabError: inconsistent use of tabs and spaces in indentation",
+    "output": "【报错原因】\n同一代码块里混用了制表符 Tab（`\\t`）和空格进行缩进。\n\n【定位提示】\n统一全部使用 4 个空格缩进。\n\n【最小修改示例】\n```python\nfor i in range(1, 5):\n    print(i)\n    print(i * 2)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\na = '10'\nb = '20'\nprint(a + b)\n```\n\n【报错/现象】\n逻辑错误：输出 1020 而不是 30",
+    "output": "【报错原因】\n`a` 和 `b` 是字符串类型，`+` 执行的是字符串拼接而不是数值相加。\n\n【定位提示】\n先用 `int()` 把字符串转成整数再相加。\n\n【最小修改示例】\n```python\na = '10'\nb = '20'\nprint(int(a) + int(b))\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nnums = [1, 2, 3]\nprint(max())\n```\n\n【报错/现象】\nTypeError: max expected at least 1 argument, got 0",
+    "output": "【报错原因】\n调用 `max()` 时没有传入任何列表或参数。\n\n【定位提示】\n把列表 `nums` 传给 `max()`。\n\n【最小修改示例】\n```python\nnums = [1, 2, 3]\nprint(max(nums))\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ns = 'python'\nprint(s(0))\n```\n\n【报错/现象】\nTypeError: 'str' object is not callable",
+    "output": "【报错原因】\n取字符串下标应使用方括号 `[]`，圆括号 `()` 会被解释为函数调用。\n\n【定位提示】\n把 `s(0)` 改为 `s[0]`。\n\n【最小修改示例】\n```python\ns = 'python'\nprint(s[0])\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nlst = [10, 20]\nprint(lst(1))\n```\n\n【报错/现象】\nTypeError: 'list' object is not callable",
+    "output": "【报错原因】\n访问列表元素误用了圆括号 `()`，Python 中索引必须用方括号 `[]`。\n\n【定位提示】\n把 `lst(1)` 改为 `lst[1]`。\n\n【最小修改示例】\n```python\nlst = [10, 20]\nprint(lst[1])\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ndef f(a=1, b):\n    return a + b\n```\n\n【报错/现象】\nSyntaxError: parameter without a default follows parameter with a default",
+    "output": "【报错原因】\nPython 规定有默认值的参数必须放在没有默认值的参数后面。\n\n【定位提示】\n把无默认值的 `b` 移到前面，或也给 `b` 指定默认值。\n\n【最小修改示例】\n```python\ndef f(b, a=1):\n    return a + b\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nx = 5\nif x > 0:\nprint('positive')\n```\n\n【报错/现象】\nIndentationError: expected an indented block after 'if' statement on line 2",
+    "output": "【报错原因】\n`if x > 0:` 下面的语句没有缩进。\n\n【定位提示】\n在 `print('positive')` 前面添加 4 个空格缩进。\n\n【最小修改示例】\n```python\nx = 5\nif x > 0:\n    print('positive')\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nprint('it's fine')\n```\n\n【报错/现象】\nSyntaxError: invalid syntax",
+    "output": "【报错原因】\n字符串外部用了单引号，内部的 `it's` 又出现了单引号，导致字符串提前闭合。\n\n【定位提示】\n外层改用双引号 `\"...\"`，或用反斜杠转义 `\\'`。\n\n【最小修改示例】\n```python\nprint(\"it's fine\")\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nnums = [1, 2, 3]\nnums.remove(9)\n```\n\n【报错/现象】\nValueError: list.remove(x): x not in list",
+    "output": "【报错原因】\n列表 `nums` 中不存在值 `9`，直接调用 `remove(9)` 会报错。\n\n【定位提示】\n在删除前先判断 `if 9 in nums:`。\n\n【最小修改示例】\n```python\nnums = [1, 2, 3]\nif 9 in nums:\n    nums.remove(9)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nd = {'a': 1}\nd.pop('b')\n```\n\n【报错/现象】\nKeyError: 'b'",
+    "output": "【报错原因】\n字典中不存在键 `'b'`，未传默认值时 `pop('b')` 会抛出 `KeyError`。\n\n【定位提示】\n给 `pop` 提供第二个参数作为默认返回值，如 `d.pop('b', None)`。\n\n【最小修改示例】\n```python\nd = {'a': 1}\nval = d.pop('b', None)\nprint(val)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ndef recurse(n):\n    return recurse(n - 1)\nrecurse(5)\n```\n\n【报错/现象】\nRecursionError: maximum recursion depth exceeded",
+    "output": "【报错原因】\n递归函数没有终止条件（base case），会无限调用直到栈溢出。\n\n【定位提示】\n在函数开头加上基准条件 `if n <= 0: return 0`。\n\n【最小修改示例】\n```python\ndef recurse(n):\n    if n <= 0:\n        return 0\n    return recurse(n - 1)\nprint(recurse(5))\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\na = True\nif a is 'True':\n    print('yes')\n```\n\n【报错/现象】\n逻辑错误：不会打印 yes，且触发 SyntaxWarning",
+    "output": "【报错原因】\n`is` 用来比较对象身份，而且布尔值 `True` 与字符串 `'True'` 类型完全不同。\n\n【定位提示】\n直接写 `if a:` 判断布尔变量。\n\n【最小修改示例】\n```python\na = True\nif a:\n    print('yes')\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nnums = [1, 2, 3]\nprint(sum(nums, '0'))\n```\n\n【报错/现象】\nTypeError: sum() can't sum strings [use ''.join(seq) instead]",
+    "output": "【报错原因】\n`sum` 的第二个参数 `start` 是累加初始值，传了字符串 `'0'` 无法与整数相加。\n\n【定位提示】\n去掉第二个参数或改为整数 `0`。\n\n【最小修改示例】\n```python\nnums = [1, 2, 3]\nprint(sum(nums, 0))\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nx = (10 + 20\nprint(x)\n```\n\n【报错/现象】\nSyntaxError: '(' was never closed",
+    "output": "【报错原因】\n`(10 + 20` 缺少闭合的右圆括号 `)`。\n\n【定位提示】\n在 `20` 后面补上 `)`。\n\n【最小修改示例】\n```python\nx = (10 + 20)\nprint(x)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nimport math\nprint(math.sqrt(-4))\n```\n\n【报错/现象】\nValueError: math domain error",
+    "output": "【报错原因】\n`math.sqrt()` 只支持非负实数，传入负数 `-4` 超出定义域。\n\n【定位提示】\n确保输入非负，或需要复数平方根时改用 `cmath.sqrt`。\n\n【最小修改示例】\n```python\nimport cmath\nprint(cmath.sqrt(-4))\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nx = [1, 2, 3]\nprint(x.index(10))\n```\n\n【报错/现象】\nValueError: 10 is not in list",
+    "output": "【报错原因】\n列表里找不到元素 `10`，调用 `.index(10)` 会抛出 `ValueError`。\n\n【定位提示】\n先用 `10 in x` 检查元素是否存在。\n\n【最小修改示例】\n```python\nx = [1, 2, 3]\nif 10 in x:\n    print(x.index(10))\nelse:\n    print(-1)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ndef f(x):\n    return x * 2\nprint(f(1, 2))\n```\n\n【报错/现象】\nTypeError: f() takes 1 positional argument but 2 were given",
+    "output": "【报错原因】\n函数 `f` 只定义了一个形参 `x`，调用时却传了 2 个实参。\n\n【定位提示】\n只传一个参数，或修改函数定义以接收两个参数。\n\n【最小修改示例】\n```python\ndef f(x):\n    return x * 2\nprint(f(1))\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nfor x in 123:\n    print(x)\n```\n\n【报错/现象】\nTypeError: 'int' object is not iterable",
+    "output": "【报错原因】\n整数 `123` 不是可迭代对象，不能直接放在 `for ... in` 后面遍历。\n\n【定位提示】\n如果想按位遍历数字，先转为字符串 `str(123)`。\n\n【最小修改示例】\n```python\nfor x in str(123):\n    print(x)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ns = 'hello'\nprint(s[10])\n```\n\n【报错/现象】\nIndexError: string index out of range",
+    "output": "【报错原因】\n字符串 `'hello'` 长度只有 5，有效索引是 `0..4`，`s[10]` 越界。\n\n【定位提示】\n先检查下标是否小于 `len(s)`。\n\n【最小修改示例】\n```python\ns = 'hello'\nidx = 10\nif idx < len(s):\n    print(s[idx])\nelse:\n    print('index out of range')\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\na = {'x': 1}\nprint(a.x)\n```\n\n【报错/现象】\nAttributeError: 'dict' object has no attribute 'x'",
+    "output": "【报错原因】\nPython 普通字典不支持用点号 `.x` 访问键，必须用方括号 `a['x']`。\n\n【定位提示】\n将 `a.x` 改为 `a['x']`。\n\n【最小修改示例】\n```python\na = {'x': 1}\nprint(a['x'])\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nres = 10 % 0\n```\n\n【报错/现象】\nZeroDivisionError: modulo by zero",
+    "output": "【报错原因】\n取模运算右侧除数为 `0`，会抛出 `ZeroDivisionError`。\n\n【定位提示】\n确保模数不为 `0` 后再计算。\n\n【最小修改示例】\n```python\ndivisor = 0\nres = 10 % divisor if divisor != 0 else None\nprint(res)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nclass Student:\n    def __init__(name):\n        name = name\n```\n\n【报错/现象】\nTypeError: Student.__init__() takes 1 positional argument but 2 were given",
+    "output": "【报错原因】\n类方法的第一个参数必须是实例本身（约定命名为 `self`），这里漏写了 `self`。\n\n【定位提示】\n在参数列表中加上 `self`，并用 `self.name = name` 保存属性。\n\n【最小修改示例】\n```python\nclass Student:\n    def __init__(self, name):\n        self.name = name\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nnums = []\nprint(nums.pop())\n```\n\n【报错/现象】\nIndexError: pop from empty list",
+    "output": "【报错原因】\n列表 `nums` 为空，不能再执行 `pop()` 弹出元素。\n\n【定位提示】\n调用 `pop()` 前先判断 `if nums:`。\n\n【最小修改示例】\n```python\nnums = []\nif nums:\n    print(nums.pop())\nelse:\n    print('list is empty')\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nprint(list(range(1, 5.0)))\n```\n\n【报错/现象】\nTypeError: 'float' object cannot be interpreted as an integer",
+    "output": "【报错原因】\n`range()` 的起止和步长参数都必须是整数 `int`，不能传浮点数 `5.0`。\n\n【定位提示】\n把 `5.0` 改成整数 `5`。\n\n【最小修改示例】\n```python\nprint(list(range(1, 5)))\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\na = 'hi'\nb = 3\nprint(a + b)\n```\n\n【报错/现象】\nTypeError: can only concatenate str (not \"int\") to str",
+    "output": "【报错原因】\n字符串不能直接与整数相加；若想重复字符串 3 次应使用 `*`。\n\n【定位提示】\n将 `+` 改为 `*`（或若想拼接则写成 `f'{a}{b}'`）。\n\n【最小修改示例】\n```python\na = 'hi'\nb = 3\nprint(a * b)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ndef is_even(n):\n    return n % 2 == 0\nif is_even:\n    print('even')\n```\n\n【报错/现象】\n逻辑错误：无论 n 是多少都会打印 even",
+    "output": "【报错原因】\n`if is_even:` 判断的是函数对象本身（永远为真），忘记加括号调用函数了。\n\n【定位提示】\n加上圆括号并传入参数 `is_even(n)`。\n\n【最小修改示例】\n```python\ndef is_even(n):\n    return n % 2 == 0\nif is_even(4):\n    print('even')\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ntext = 'a,b,c'\nparts = text.split(',')\nprint(parts[3])\n```\n\n【报错/现象】\nIndexError: list index out of range",
+    "output": "【报错原因】\n`'a,b,c'.split(',')` 只得到 3 个元素 `['a', 'b', 'c']`，下标范围是 `0..2`。\n\n【定位提示】\n检查下标或使用 `parts[-1]` 获取最后一段。\n\n【最小修改示例】\n```python\ntext = 'a,b,c'\nparts = text.split(',')\nprint(parts[-1])\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nx = 10\nprint(X)\n```\n\n【报错/现象】\nNameError: name 'X' is not defined",
+    "output": "【报错原因】\nPython 区分大小写，定义的是小写 `x`，打印时写成了大写 `X`。\n\n【定位提示】\n统一变量名大小写为 `x`。\n\n【最小修改示例】\n```python\nx = 10\nprint(x)\n```"
+  }
+]

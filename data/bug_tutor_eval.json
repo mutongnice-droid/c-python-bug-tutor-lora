@@ -1,0 +1,77 @@
+[
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nint total = 0;\nfor (int k = 1; k <= 4; k++)\n    total = total + k\nprintf(\"%d\\n\", total);\n```\n\n【报错/现象】\nerror: expected ';' before 'printf'",
+    "output": "【报错原因】\n`total = total + k` 末尾缺少英文分号 `;`。\n\n【定位提示】\n看 `printf` 前一行语句的末尾。\n\n【最小修改示例】\n```c\nint total = 0;\nfor (int k = 1; k <= 4; k++)\n    total = total + k;\nprintf(\"%d\\n\", total);\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\ndouble height;\nscanf(\"%lf\", height);\n```\n\n【报错/现象】\nSegmentation fault (core dumped)",
+    "output": "【报错原因】\n`scanf` 缺少取地址符 `&`，把未初始化的变量值当成地址写入。\n\n【定位提示】\n在 `height` 前加上 `&`。\n\n【最小修改示例】\n```c\ndouble height;\nscanf(\"%lf\", &height);\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nint grades[4] = {80, 85, 90, 95};\nfor (int j = 0; j < 5; j++) {\n    printf(\"%d \", grades[j]);\n}\n```\n\n【报错/现象】\n第 5 个输出是随机垃圾值",
+    "output": "【报错原因】\n数组 `grades` 长度为 4，合法下标 `0..3`，循环条件 `j < 5` 多迭代了一次。\n\n【定位提示】\n把 `j < 5` 改成 `j < 4`。\n\n【最小修改示例】\n```c\nint grades[4] = {80, 85, 90, 95};\nfor (int j = 0; j < 4; j++) {\n    printf(\"%d \", grades[j]);\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nint flag = 0;\nif (flag = 1) {\n    printf(\"on\\n\");\n}\n```\n\n【报错/现象】\n逻辑错误：flag 本来是 0 却输出了 on",
+    "output": "【报错原因】\n条件判断误用了赋值符号 `=` 而不是比较符号 `==`。\n\n【定位提示】\n把 `if (flag = 1)` 改为 `if (flag == 1)`。\n\n【最小修改示例】\n```c\nint flag = 0;\nif (flag == 1) {\n    printf(\"on\\n\");\n}\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nint product;\nfor (int m = 1; m <= 5; m++) {\n    product *= m;\n}\nprintf(\"%d\\n\", product);\n```\n\n【报错/现象】\n输出结果为 0 或随机大数",
+    "output": "【报错原因】\n连乘变量 `product` 未初始化（且连乘初值应为 `1` 而不是 `0`）。\n\n【定位提示】\n声明时初始化为 `int product = 1;`。\n\n【最小修改示例】\n```c\nint product = 1;\nfor (int m = 1; m <= 5; m++) {\n    product *= m;\n}\nprintf(\"%d\\n\", product);\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nfloat ratio = 3 / 4;\nprintf(\"%.2f\\n\", ratio);\n```\n\n【报错/现象】\n输出结果是 0.00 而不是 0.75",
+    "output": "【报错原因】\n`3 / 4` 是两个整型相除，结果为 `0`，再赋给 `float` 变成 `0.00`。\n\n【定位提示】\n把其中一个数写成浮点字面量 `3.0f / 4`。\n\n【最小修改示例】\n```c\nfloat ratio = 3.0f / 4;\nprintf(\"%.2f\\n\", ratio);\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nchar word[3] = \"cat\";\nprintf(\"%s\\n\", word);\n```\n\n【报错/现象】\n输出 cat 后带乱码",
+    "output": "【报错原因】\n`\"cat\"` 结尾需要 `'\\0'`，共占 4 个字节，数组长度 3 存不下结束符。\n\n【定位提示】\n将数组长度改为至少 4 或省略长度让编译器自动推导。\n\n【最小修改示例】\n```c\nchar word[] = \"cat\";\nprintf(\"%s\\n\", word);\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 C 语言助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```c\nint *ptr = NULL;\n*ptr = 99;\n```\n\n【报错/现象】\nSegmentation fault (core dumped)",
+    "output": "【报错原因】\n对空指针 `NULL` 直接解引用赋值会触发段错误。\n\n【定位提示】\n先让 `ptr` 指向一个合法的整型变量地址再赋值。\n\n【最小修改示例】\n```c\nint target = 0;\nint *ptr = &target;\n*ptr = 99;\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ndef say_hi():\nprint('hi')\n```\n\n【报错/现象】\nIndentationError: expected an indented block after function definition on line 1",
+    "output": "【报错原因】\n函数体语句 `print('hi')` 缺少缩进。\n\n【定位提示】\n在 `print('hi')` 前面添加 4 个空格缩进。\n\n【最小修改示例】\n```python\ndef say_hi():\n    print('hi')\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nprofile = {'city': 'Beijing'}\nprint(profile['zip'])\n```\n\n【报错/现象】\nKeyError: 'zip'",
+    "output": "【报错原因】\n字典 `profile` 中没有键 `'zip'`，直接下标取值会抛出 `KeyError`。\n\n【定位提示】\n使用 `.get()` 方法并提供默认值。\n\n【最小修改示例】\n```python\nprofile = {'city': 'Beijing'}\nprint(profile.get('zip', 'unknown'))\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nyear = 2026\nlabel = 'Year-' + year\nprint(label)\n```\n\n【报错/现象】\nTypeError: can only concatenate str (not \"int\") to str",
+    "output": "【报错原因】\n字符串不能直接和整型 `year` 使用 `+` 拼接。\n\n【定位提示】\n改用 f-string 或 `str(year)`。\n\n【最小修改示例】\n```python\nyear = 2026\nlabel = f'Year-{year}'\nprint(label)\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ncolors = ['red', 'green', 'blue']\nprint(colors[5])\n```\n\n【报错/现象】\nIndexError: list index out of range",
+    "output": "【报错原因】\n列表 `colors` 只有 3 个元素（下标 `0..2`），访问下标 `5` 越界。\n\n【定位提示】\n先判断索引范围 `idx < len(colors)`。\n\n【最小修改示例】\n```python\ncolors = ['red', 'green', 'blue']\nidx = 5\nif idx < len(colors):\n    print(colors[idx])\nelse:\n    print('out of range')\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nwhile True\n    break\n```\n\n【报错/现象】\nSyntaxError: expected ':'",
+    "output": "【报错原因】\n`while True` 行尾漏掉了英文冒号 `:`。\n\n【定位提示】\n在 `True` 后面补上 `:`。\n\n【最小修改示例】\n```python\nwhile True:\n    break\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\nvals = [9, 4, 7]\nordered = vals.reverse()\nprint(ordered[0])\n```\n\n【报错/现象】\nTypeError: 'NoneType' object is not subscriptable",
+    "output": "【报错原因】\n`list.reverse()` 是原地反转并返回 `None`，不能对返回值做下标访问。\n\n【定位提示】\n使用切片 `vals[::-1]` 生成反转后的新列表。\n\n【最小修改示例】\n```python\nvals = [9, 4, 7]\nordered = vals[::-1]\nprint(ordered[0])\n```"
+  },
+  {
+    "instruction": "你是耐心的计算机系 Python 助教。请分析学生的代码和报错信息，严格按照【报错原因】【定位提示】【最小修改示例】三段结构作答，修改尽量最小化。",
+    "input": "【代码】\n```python\ntemp = float('thirty')\n```\n\n【报错/现象】\nValueError: could not convert string to float: 'thirty'",
+    "output": "【报错原因】\n英文单词 `'thirty'` 不是合法的浮点数格式，无法被 `float()` 解析。\n\n【定位提示】\n用 `try...except ValueError` 处理非数字字符串。\n\n【最小修改示例】\n```python\nraw = 'thirty'\ntry:\n    temp = float(raw)\nexcept ValueError:\n    temp = None\nprint(temp)\n```"
+  }
+]

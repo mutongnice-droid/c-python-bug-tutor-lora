@@ -1,0 +1,9 @@
+### === LoRA 微调后模型推理配置 ===
+model_name_or_path: Qwen/Qwen3-0.6B                  # 与训练时相同的基座模型
+adapter_name_or_path: saves/qwen3-0.6b/lora/bug_tutor  # 训练产出的 LoRA 适配器目录
+trust_remote_code: true
+template: qwen3_nothink                               # 必须与 train_lora_qwen3.yaml 完全一致！
+infer_backend: huggingface
+max_new_tokens: 512
+temperature: 0.1
+top_p: 0.9

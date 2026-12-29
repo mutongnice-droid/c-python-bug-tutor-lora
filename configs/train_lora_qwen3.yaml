@@ -1,0 +1,36 @@
+### === 模型配置 ===
+model_name_or_path: Qwen/Qwen3-0.6B   # 基座模型（约 0.6B 参数，消费级显卡/免费 T4 都能轻松微调）
+trust_remote_code: true                # 允许加载模型仓库自带的 tokenizer/模型代码
+
+### === 训练方法 ===
+stage: sft                             # 监督微调（Supervised Fine-Tuning）
+do_train: true                         # 开启训练模式
+finetuning_type: lora                  # 使用 LoRA 低秩微调，只训练少量新增参数，省显存又防遗忘
+lora_rank: 8                           # 低秩矩阵的秩 r：越大表达能力越强、显存和参数略增、小数据更易过拟合；越小越轻量稳健
+lora_target: all                       # 对所有线性层插入 LoRA 适配器，通常比仅挂载 q/v 效果更均衡
+
+### === 数据集与对话模板 ===
+dataset: bug_tutor_train               # 对应 data/dataset_info.json 中注册的数据集名
+dataset_dir: data                      # 数据集目录
+template: qwen3_nothink                # 关键：关闭思考标签的 Qwen3 对话模板，训练与推理必须完全一致，否则输出格式容易错位
+cutoff_len: 1024                       # 单条样本最大 token 长度；太小会截断长代码，太大会成倍增加显存占用
+overwrite_cache: true                  # 每次重新处理数据，避免修改 JSON 后误用旧缓存
+preprocessing_num_workers: 1           # 数据预处理进程数（Windows 环境下设为 1 最稳妥）
+
+### === 输出与日志 ===
+output_dir: saves/qwen3-0.6b/lora/bug_tutor  # LoRA 权重与 Loss 曲线输出目录（已被 .gitignore 排除，勿提交到 Git）
+logging_steps: 5                       # 每 5 步打印一次训练 Loss
+save_steps: 50                         # 每 50 步保存一次 checkpoint
+plot_loss: true                        # 训练结束后自动绘制并保存 training_loss.png 曲线图
+overwrite_output_dir: true             # 允许覆盖旧的输出目录
+report_to: none                        # 关闭 wandb 等外部日志平台上报，新手开箱即用
+
+### === 训练超参数 ===
+per_device_train_batch_size: 1         # 每张卡单步前向传播的样本数；改大更快但更耗显存，1 最省显存
+gradient_accumulation_steps: 8         # 梯度累积步数：等效 batch_size = 1 × 8 = 8；改大梯度更平滑但更新次数变少
+learning_rate: 1.0e-4                  # 学习率：改大收敛快但 Loss 容易震荡/崩坏，改小更稳但可能欠拟合
+num_train_epochs: 3.0                  # 训练轮数：130 条小数据集通常 2~4 轮即可；太多会死记硬背（过拟合）
+lr_scheduler_type: cosine              # 余弦退火学习率衰减，后期平滑降速帮助稳定收敛
+warmup_ratio: 0.05                     # 前 5% 步数线性升温学习率，避免刚起步时梯度剧烈震荡
+fp16: true                             # 半精度训练（Colab T4 / 旧卡推荐 fp16；若用 RTX 40/50 系可改为 bf16: true）
+dataloader_num_workers: 0              # Windows 环境必须设为 0，避免 DataLoader 多进程启动报错

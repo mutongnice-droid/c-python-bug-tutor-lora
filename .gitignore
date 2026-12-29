@@ -1,0 +1,52 @@
+# === 模型权重与训练输出（严禁上传到 GitHub）===
+saves/
+outputs/
+checkpoints/
+results/raw_outputs/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.ckpt
+*.onnx
+*.h5
+adapter_model.*
+
+# === 缓存与日志 ===
+__pycache__/
+*.py[cod]
+*$py.class
+.cache/
+wandb/
+runs/
+*.log
+*.tfevents*
+hf_cache/
+modelscope_cache/
+
+# === 虚拟环境 ===
+.venv/
+venv/
+env/
+conda-env/
+
+# === 敏感凭证与本地配置 ===
+.env
+.env.*
+*.key
+*.pem
+*token*
+*secret*
+credentials.json
+.huggingface/
+
+# === IDE 与操作系统 ===
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.ipynb_checkpoints/
